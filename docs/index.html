@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外資系コンサルタントのAI活用図鑑｜AIの“できること地図”で全体像をつかむ</title>
+<!-- title/description は本文の「予定／ダミー枠」ハッジと整合させる（検索スニペット＝一等地で未確定機能を断定しない＝優良誤認・トンマナ不整合の回避） -->
+<meta name="description" content="レイヤード・フレームワークでAIケイパビリティの全体像を構造化し、事例で「今どこまでできるか」を提示。提案・社内合意のたたき台づくりを最短に。実装例・デモまで見据えた構成（収録予定）。先行案内を無料で受け取れます。">
+<meta name="robots" content="noindex"><!-- フェイクドア検証中はnoindex推奨。公開判定時に外す（要・人手） -->
+
+<!-- ============================================================
+     計測タグ差し込み箇所（実IDはプレースホルダ／要・人手で差し替え）
+     ------------------------------------------------------------
+     ▼ GTM（推奨・タグは基本ここで一元管理）
+     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+
+     ▼ GA4（GTM未使用時の直貼り。GTM併用なら不要）
+     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+
+     ▼ Meta Pixel（本件は原則Metaを外す方針＝通常は不要。使う場合のみ）
+        PIXEL_ID を差し替え
+
+     ▼ 主KPI = 価格提示後コミット率。コンバージョンは thanks.html 到達 と
+        フォーム送信時の Lead イベントで計測（app.js が dataLayer に push）。
+   ============================================================ -->
+
+<!-- Webフォント不使用（システムフォント指定）のため preconnect は置かない＝LCP最優先。将来フォントを足す場合のみ preconnect を追加（要・人手） -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-door="A"><!-- ★ドア識別の単一ソース。A/B比較でドアBを作る際はここだけを "B" に変える（app.js・thanks.html はこの値を読む） -->
+
+<!-- dataLayer 初期化（GTM/GA4いずれでも Lead を拾えるように） -->
+<script>window.dataLayer = window.dataLayer || [];</script>
+
+<a class="visually-hidden skip-link" href="#signup">本文をスキップして登録フォームへ</a>
+
+<!-- ========== ヘッダー ========== -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand-mark" href="#top" aria-label="外資系コンサルタントのAI活用図鑑 トップ">
+      <svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="6" fill="#12315a"/>
+        <rect x="7" y="20" width="18" height="4" rx="2" fill="#4b8bd8"/>
+        <rect x="7" y="14" width="14" height="4" rx="2" fill="#2f6dc4"/>
+        <rect x="7" y="8" width="10" height="4" rx="2" fill="#f0752e"/>
+      </svg>
+      <span>AI活用図鑑</span>
+    </a>
+    <a class="btn btn--primary" href="#signup" data-cta="header"><span class="header-cta-long">先行案内を受け取る</span><span class="header-cta-short">登録（無料）</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ========== ① ヒーロー（最も強い単一の主張＋書影モック＋第1CTA） ========== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <!-- レビュー2-1: 「戦略・DXの実務から生まれた"分析の型"」が3箇所で反復 → 著者セクションに集約し、バッジは便益ワードへ。
+             レビュー1（図鑑/地図の期待値ミスマッチ）: 「図鑑＝引ける事典」の期待と本文「1枚の地図」の齟齬を、バッジで"引いて使う地図"の性格を先出しして先回りで埋める。 -->
+        <span class="hero__badge">引いて使う、AI活用の“地図”。全体像から実務レベルまで。</span>
+        <h1 class="hero__title">
+          AIで<span class="mark">“何が・どこまで”できるか</span>を、<br>
+          1枚の地図に。
+        </h1>
+        <!-- CRO: ファーストビューは「最も強い単一の主張」に一点集中。宛先はコアを名指ししつつ半歩広げ、隣接層の自己排除を防ぐ（role選択肢との整合）。理屈っぽい橋渡し文は下部へ回し、fold内にCTAを入れる。 -->
+        <!-- CRO/レビュー反映: 「不変」の断定は目の肥えた読者に身構えられる。二層構造（変わりにくい土台＝フレームワーク／可変＝現状レベル）をヒーローで先出しし、逆に信用を取りにいく。
+             レビュー1（sub が抽象語連続で失速）: 具体（何が変わるか）を1文で先に。抽象語の連打を解く。
+             レビュー2-2（コアに寄りすぎ）: 宛先は"広い主語を先、職種を例示に降格"して隣接層の自己排除を防ぐ。 -->
+        <p class="hero__sub">
+          AIの実力を<b>変わりにくい「層」の見方</b>で捉え、各層に<b>「今どこまで使えるか」</b>を重ねた1枚の地図。だから、提案資料も社内合意も、ここから最短で組み立てられます。<br>
+          <span class="hero__sub-wide">AIで“何ができるか”の全体像がほしい、すべての実務者へ。—— 戦略・DX・情シス・経営企画から、AI活用を任されたあなたまで。</span>
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="#signup" data-cta="hero">先行案内を受け取る（無料）</a>
+          <!-- レビュー2-5: 防御的な「しつこい営業はしません」より事実ベースの表現に -->
+          <span class="cta-note">メール登録のみ・約30秒／登録は無料・配信はいつでも解除できます。</span>
+        </div>
+        <!-- 統計は制作中の予定値（ダミー枠）。実書籍の確定値に差し替え（要・人手）。景表法の近接原則: 強調数値に「予定」をinlineで併記し、確定前の数値は含みを持たせる。 -->
+        <div class="hero__stats">
+          <div class="hero__stat"><b>5層構成<span class="stat-yotei">（予定）</span></b><span>AIケイパビリティを層で整理</span></div>
+          <div class="hero__stat"><b>約30の事例<span class="stat-yotei">（予定）</span></b><span>「今どこまで」を具体化</span></div>
+          <!-- H-2: 維持コスト高の「デモ（外部リンク常設）」を最も目立つタイルに置かない。確実に同梱できる要素を主に。 -->
+          <div class="hero__stat"><b>実装例＋提案テンプレ</b><span>提案のたたき台に転用</span></div>
+        </div>
+        <p class="hero__stats-note">※ 層数・事例数は制作中の予定です（目次確定後に更新）。</p>
+      </div>
+
+      <div class="hero__media">
+        <div>
+          <!-- 書影モック（SVG/CSSで自作・外部画像に依存しない） -->
+          <div class="bookmock" role="img" aria-label="書籍『外資系コンサルタントのAI活用図鑑』の書影モック">
+            <div class="bookmock__inner">
+              <div class="bookmock__kicker">CONSULTANT'S FIELD GUIDE</div>
+              <div class="bookmock__title">
+                外資系コンサルタントの<br>AI活用図鑑
+                <small>できること地図でAIの全体像を掴む</small>
+              </div>
+              <div class="bookmock__figure">
+<!-- 書影モックの帯は装飾だが、意味のないランダム幅だと細部を見るコンサル層に「中身も雰囲気だけ」と映る。
+     morsel のレイヤード地図と整合させ、上から L5→L1 の“積み上がる階層”を表す意図的なステップ幅にする（下位ほど広い＝基盤が土台）。 -->
+                <div class="layerbars" aria-hidden="true">
+                  <div class="layerbar"><span style="width:48%"></span></div><!-- L5 応用/業務 -->
+                  <div class="layerbar"><span style="width:60%"></span></div><!-- L4 統合/自動化 -->
+                  <div class="layerbar"><span style="width:72%"></span></div><!-- L3 推論/生成 -->
+                  <div class="layerbar"><span style="width:84%"></span></div><!-- L2 認識/理解 -->
+                  <div class="layerbar"><span style="width:96%"></span></div><!-- L1 基盤/データ -->
+                </div>
+              </div>
+              <div class="bookmock__author">〔著者名〕 著</div>
+            </div>
+          </div>
+          <p class="bookmock__caption">※ 表紙はイメージ（制作中）。実書影に差し替え予定。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ② 課題提起（Problem）＋共感（Affinity） ========== -->
+<section class="section section--soft" id="problem">
+  <div class="container narrow">
+    <span class="eyebrow">こんな“詰まり”、ありませんか？</span>
+    <h2 class="section-title">AIの情報は溢れているのに、<br>「自社でどう使うか」に翻訳できない。</h2>
+    <div class="pain-list">
+      <div class="pain">
+        <svg class="pain__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <p class="pain__q">AIで何がどこまでできるのか、<b>全体像が掴めない</b>まま個別ツールに振り回される。</p>
+      </div>
+      <div class="pain">
+        <svg class="pain__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v14H8l-4 3z"/></svg>
+        <p class="pain__q">提案や社内合意のたびに、<b>一から資料を組み直している</b>。</p>
+      </div>
+      <div class="pain">
+        <svg class="pain__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M2 12h20" stroke-dasharray="3 3"/></svg>
+        <p class="pain__q">事例は聞くが、<b>自社にどう当てはめるか</b>が翻訳できない。</p>
+      </div>
+      <div class="pain">
+        <svg class="pain__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8"/></svg>
+        <p class="pain__q">技術の進歩が速すぎて、<b>学んだ知識がすぐ古くなる</b>気がして手が止まる。</p>
+      </div>
+    </div>
+    <div class="affinity">
+      <p>分かります。それは能力の問題ではなく、<span class="mark">“全体像を映す地図”がない</span>から。個別ツールを追う前に、AIの実力を「層」で捉える視点があれば、迷いは驚くほど減ります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ③ ベネフィット（Solution→便益・FAB） ========== -->
+<section class="section" id="benefits">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">この本が変えること</span>
+      <h2 class="section-title">「知っている」から「使いこなす」へ。<br>3つの便益。</h2>
+    </div>
+    <div class="benefits">
+      <article class="benefit">
+        <svg class="benefit__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="7" y="30" width="34" height="6" rx="2"/><rect x="11" y="21" width="26" height="6" rx="2"/><rect x="15" y="12" width="18" height="6" rx="2"/></svg>
+        <h3>① 全体像を掴める</h3>
+        <p>レイヤード・フレームワークでAIのケイパビリティを俯瞰。土台の「層で捉える見方」は変わりにくく、各層の「現状レベル」は更新前提。この二層構造だから、学びが長く効きます。</p>
+        <p class="fab"><b>→ だから</b>：無数のツールに惑わされず、迷わず打ち手を選べる。</p>
+      </article>
+      <article class="benefit">
+        <svg class="benefit__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><rect x="26" y="8" width="14" height="14" rx="2"/><rect x="8" y="26" width="14" height="14" rx="2"/><rect x="26" y="26" width="14" height="14" rx="2"/></svg>
+        <h3>② 活用レベルが分かる</h3>
+        <p>ユースケース事例で「今どこまで効果的にできるか」を明示。各レイヤーの現状の技術レベルとセットで理解できます。</p>
+        <p class="fab"><b>→ だから</b>：自社・自分の業務への当てはめ方をリアルに描ける。</p>
+      </article>
+      <article class="benefit">
+        <svg class="benefit__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M24 6l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z"/></svg>
+        <h3>③ 提案・合意のたたき台に</h3>
+        <!-- レビュー: 留保が密集して「結局何がもらえるか」がぼやける。まず手にするものを箇条書きで言い切り、留保は末尾/FAQへ。 -->
+        <p>あなたが手にするもの（収録予定）：</p>
+        <ul class="benefit__list">
+          <li>提案スライドのひな型1式</li>
+          <li>業務別プロンプト集</li>
+          <li>実装例（プロンプト＋設定手順）</li>
+        </ul>
+        <p>コンサルは提案の出発点として、事業会社は自社向けにチューニングして社内合意の土台に。<b>そのまま客前に出す完成品ではなく、作業を大きく短縮する“下ごしらえ”</b>です。〔提供形式・再利用範囲はFAQ参照／内容は確定前のためダミー枠〕</p>
+        <p class="fab"><b>→ だから</b>：ゼロから作る時間を、意思決定と実行に回せる。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ④ 目次・中身プレビュー（morsel＝欠片を先出し） ========== -->
+<section class="section section--soft" id="contents">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">中身を、少しだけ。</span>
+      <h2 class="section-title">章立てと「レイヤード地図」の一部を公開</h2>
+      <p class="lead">各章は「何を扱うか → 何が分かるか → あなたの仕事がどう変わるか」で構成。</p>
+      <!-- M-2: 「図鑑」と本文の主メタファー「地図」の語感ギャップを埋める期待値コントロール。網羅性の過大約束を避けつつブランドの筋を通す。 -->
+      <!-- レビュー2-3: AI領域で「漏れなく（MECE）網羅」の断定は過大主張に取られやすい。「全体像を見通せる」にトーンダウン。 -->
+      <p class="note-inline">※「図鑑」と名づけたのは、AIのケイパビリティを<b>層（レイヤー）で全体像を見通せる</b>ように整理したから。分厚い事典ではなく、<b>1枚の地図から必要な事例を引ける</b>実務書です。</p>
+    </div>
+    <div class="toc-wrap">
+      <!-- 目次（FAB化・章名／数値はダミー枠。実書籍で差し替え） -->
+      <ol class="toc">
+        <li class="toc__item"><span class="toc__no">01</span><span><span class="toc__ttl">AIケイパビリティを“層”で捉える</span><span class="toc__ben">→ 全体像の地図を手に入れ、議論の共通言語ができる</span></span></li>
+        <li class="toc__item"><span class="toc__no">02</span><span><span class="toc__ttl">各レイヤーの現状レベルと限界</span><span class="toc__ben">→ 「今できる／まだ無理」の線引きが明確になる</span></span></li>
+        <li class="toc__item"><span class="toc__no">03</span><span><span class="toc__ttl">ユースケース事例カタログ</span><span class="toc__ben">→ 自社の業務に近い事例から当てはめ方を掴める</span></span></li>
+        <li class="toc__item"><span class="toc__no">04</span><span><span class="toc__ttl">実装例・デモの読み解き方</span><span class="toc__ben">→ 動くものを見て、社内の理解と合意が進む</span></span></li>
+        <li class="toc__item"><span class="toc__no">05</span><span><span class="toc__ttl">提案・合意形成パッケージの作り方</span><span class="toc__ben">→ 汎用テンプレをチューニングし、提案のたたき台を最短で作れる</span></span></li>
+      </ol>
+      <!-- morsel: レイヤード地図の“欠片”を先出し -->
+      <div class="morsel">
+        <h3>レイヤード地図（抜粋プレビュー）</h3>
+        <p style="color:#c4d4ea; margin-top:.6rem; font-size:.95rem;">下は本書フレームワークの簡略版。オレンジ層＝あなたの「困りごと」が位置するレイヤーを見つけるところから始めます。</p>
+        <div class="layermap" aria-label="AIケイパビリティのレイヤード地図（抜粋）">
+          <div class="layermap__row"><span class="layermap__label">L5 応用/業務</span><span class="layermap__bar l5">提案・合意形成のたたき台に<em class="lvl lvl--cond">条件付きで実務投入</em></span></div>
+          <div class="layermap__row"><span class="layermap__label">L4 統合/自動化</span><span class="layermap__bar l4">エージェント・ワークフロー<em class="lvl lvl--poc">多くはPoC中心</em></span></div>
+          <div class="layermap__row"><span class="layermap__label">L3 推論/生成</span><span class="layermap__bar l3">文章・画像・コード生成<em class="lvl lvl--cond">人手レビュー前提でOK</em></span></div>
+          <div class="layermap__row"><span class="layermap__label">L2 認識/理解</span><span class="layermap__bar l2">読解・分類・抽出<em class="lvl lvl--work">実務投入しやすい</em></span></div>
+          <div class="layermap__row"><span class="layermap__label">L1 基盤/データ</span><span class="layermap__bar l1">モデル・データ・インフラ<em class="lvl lvl--base">整備が前提</em></span></div>
+        </div>
+        <!-- レビュー（戦略畑ペルソナ/PO）反映: 差別化の芯は"層の分け方"ではなく"各層の現状レベル判定の解像度"。層は見慣れた分類なので、主役を現状レベル判定に置く言い回しに。 -->
+        <p class="peek-note">見慣れた層分けに見えるかもしれません。<b>本書の芯は「層の分け方」ではなく、各層に「今どこまで実務で使えるか」の現状レベルを、ユースケースごとの前提（要レビュー・幻覚リスク・機密の扱い等）とセットで判定していく解像度</b>です。無条件の“OK”ではなく、条件つきで見極めます。上のタグは一例で、<b>いずれも「◯年◯月時点」の到達レベル</b>として本書に明記します（フレームワーク＝変わりにくい土台／現状レベル＝可変の二層構造）。</p>
+
+        <!-- morsel の“味見”: 抽象マップだけで終わらせず、ユースケースを現状レベル判定つきで見せる（内容はサンプル・確定後に差し替え）。
+             レビュー1: この粒度をもっと増やしてほしい → 2例に増やし「現状レベル判定の解像度」を体感させる。
+             レビュー3: 制作内部語「ダミー枠」の可視露出を避け、実ユーザー向けは「一例（サンプル）」表記に。 -->
+        <div class="usecase-peek">
+          <span class="placeholder-tag placeholder-tag--dark">一例（サンプル）</span>
+          <p class="usecase-peek__ttl">ユースケース例①：社内ナレッジ横断検索 → 提案の一次ドラフト <em class="lvl lvl--cond">L3〜L4・条件付きで実務投入</em></p>
+          <p class="usecase-peek__body">社内文書の横断検索・要約（L2〜L3）は、人手レビューを前提にすれば実務レベル。だが「複数資料を束ねて提案の一次ドラフトまで自動生成」（L4）は、出典の正確性と機密情報の扱いから<b>条件付き（要レビュー・範囲限定）</b>が実態。「どこまで任せ、どこから人が見るか」の線引きを、この粒度で示します。</p>
+          <p class="usecase-peek__ttl" style="margin-top:1.1rem;">ユースケース例②：議事録の自動要約 → タスク抽出・担当割り当て <em class="lvl lvl--work">L2〜L3・実務投入しやすい</em></p>
+          <p class="usecase-peek__body">音声からの文字起こしと要約、決定事項・ToDoの抽出（L2〜L3）は、定型フォーマットなら<b>実務投入しやすい</b>水準。一方、担当者への自動アサインや期日設定（L4）は、組織文脈の理解が要るため<b>提案どまり（人が最終判断）</b>が現状。この“できる／まだ人”の線を、事例ごとに明記します。<span class="peek-caveat">〔上記2例はサンプル。到達レベルは「◯年◯月時点」で本書に明記／目次確定で変動〕</span></p>
+        </div>
+
+        <!-- レビュー1C/D（最重要）: 購買駆動力が最大のアセット＝「提案パッケージ」に味見が0だった。
+             実サンプル（提案スライド1枚のサムネSVG＋実プロンプト1本の抜粋）を先出しし、「本当に使えるの？」→「これは使える」へ。守備範囲（どこまでやり、どこから自分の作業か）も見せて¥2,480との落差疑念を解く。 -->
+        <div class="package-peek">
+          <span class="placeholder-tag placeholder-tag--dark">一例（サンプル）</span>
+          <h4 class="package-peek__ttl">提案パッケージの“味見”：ひな型スライド＋プロンプト（抜粋）</h4>
+          <div class="package-peek__grid">
+            <!-- 提案スライド1枚のサムネ（SVG自作・外部画像に依存しない） -->
+            <figure class="slide-thumb">
+              <svg viewBox="0 0 300 200" role="img" aria-label="提案スライドのひな型サムネイル（サンプル）">
+                <rect x="0" y="0" width="300" height="200" rx="6" fill="#ffffff" stroke="#d9e2ef"/>
+                <rect x="18" y="18" width="120" height="9" rx="3" fill="#12315a"/>
+                <rect x="18" y="33" width="180" height="6" rx="3" fill="#9fb3cf"/>
+                <!-- 現状レベルの3列 -->
+                <rect x="18" y="58" width="80" height="112" rx="4" fill="#eef3fa" stroke="#d9e2ef"/>
+                <rect x="110" y="58" width="80" height="112" rx="4" fill="#eef3fa" stroke="#d9e2ef"/>
+                <rect x="202" y="58" width="80" height="112" rx="4" fill="#eef3fa" stroke="#d9e2ef"/>
+                <rect x="28" y="68" width="46" height="7" rx="3" fill="#2f6dc4"/>
+                <rect x="120" y="68" width="46" height="7" rx="3" fill="#2f6dc4"/>
+                <rect x="212" y="68" width="46" height="7" rx="3" fill="#f0752e"/>
+                <rect x="28" y="86" width="60" height="5" rx="2" fill="#c4d0e0"/>
+                <rect x="28" y="96" width="52" height="5" rx="2" fill="#c4d0e0"/>
+                <rect x="120" y="86" width="60" height="5" rx="2" fill="#c4d0e0"/>
+                <rect x="120" y="96" width="52" height="5" rx="2" fill="#c4d0e0"/>
+                <rect x="212" y="86" width="60" height="5" rx="2" fill="#c4d0e0"/>
+                <rect x="212" y="96" width="52" height="5" rx="2" fill="#c4d0e0"/>
+                <rect x="28" y="150" width="34" height="12" rx="6" fill="#1f9d67"/>
+                <rect x="120" y="150" width="34" height="12" rx="6" fill="#58a8e8"/>
+                <rect x="212" y="150" width="34" height="12" rx="6" fill="#f0c14b"/>
+              </svg>
+              <figcaption>スライド例：業務を3工程に分解し、各工程に「現状レベル（実務投入／条件付き／PoC）」を貼るだけで、社内合意用のたたき台になる型。</figcaption>
+            </figure>
+            <!-- 実プロンプト1本の抜粋（そのまま試せる形。内容は一般化したサンプル） -->
+            <figure class="prompt-peek">
+              <figcaption>プロンプト例（業務別プロンプト集より1本・抜粋）</figcaption>
+              <pre><code>あなたはDX推進担当を支援するAIです。
+以下の業務について、①AIで今すぐ任せられる工程、
+②人のレビューを前提に任せられる工程、
+③まだ人が担うべき工程、の3つに分解し、
+それぞれ理由（精度・機密・責任の所在）を1行で。
+最後に「社内合意の論点」を3つ挙げて。
+
+業務：〔ここに自社の業務を記入〕</code></pre>
+            </figure>
+          </div>
+          <p class="package-peek__note"><b>守備範囲：</b>ここまで（型とプロンプト＝“下ごしらえ”）を本書が用意します。<b>自社の固有名詞・数値・意思決定は、あなたが差し込む作業</b>です。そのまま客前に出す完成品ではなく、ゼロから作る数時間を丸ごと短縮する土台としてお使いください。<span class="peek-caveat">〔スライド構成・プロンプト文面はサンプル。収録版は目次確定で差し替え〕</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="center" style="margin-top:2rem;">
+      <a class="btn btn--ghost" href="#signup" data-cta="contents">続きを先行案内で受け取る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ⑤ 著者・権威（Star-Story-Solution） ========== -->
+<section class="section" id="author">
+  <div class="container narrow">
+    <span class="eyebrow">著者について</span>
+    <h2 class="section-title">戦略・DXの実務から磨いた“分析の型”を、一冊に。</h2>
+    <div class="author">
+      <!-- 顔写真は本人素材の差し込み枠（生成AIで捏造しない・要・人手） -->
+      <div class="author__photo" aria-label="著者近影 差し込み枠（要・本人素材）">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="32" cy="24" r="12"/><path d="M12 56c2-12 12-18 20-18s18 6 20 18"/></svg>
+        <span>近影差し込み枠<br>（要・本人素材）</span>
+      </div>
+      <div>
+        <p class="author__name">〔著者名／一貫したペンネーム〕</p>
+        <p class="author__role">〔外資系ファーム経験など、書名の権威主張を裏づける肩書き・要記載〕戦略・DX領域のAI活用を専門とするコンサルタント</p>
+        <p class="author__bio">本書のレイヤード・フレームワークは、戦略・DXの現場でAI活用の全体設計と提案・社内合意形成を重ねる中で磨いてきたものです。<br>
+        <span class="author__todo"><b>※【出稿前・単独最大のコンバージョン阻害要因＝最優先ブロッカー】</b>サンプルのため著者情報は仮です。買い手（特にコンサル/DXコア層）は「誰が書いたか」で登録の最後の一押しを判断するため、ここが空だとUVPが良くても登録率が構造的に頭打ちになります（＝低登録率を"UVPの弱さ"と誤読するリスク）。検証を回す前に、(1)最低限のポジショニング（実名 or 一貫したペンネーム＋領域＋<b>具体的な実績を1つ</b>）を確定し、(2)<b>書名の「外資系コンサルタント」という権威主張と著者の実績の整合を必ず取る</b>こと（外資系ファーム出身/在籍が事実なら明記、事実でなければ書名側の表現を実態に合わせて見直す＝差し替えでなく企画の根幹判断）。いずれも捏造は不可・実在の実績のみ。</span></p>
+        <div class="author__creds">
+          <span class="chip">戦略／DX × AI活用</span>
+          <span class="chip">〔外資系ファーム経験／登壇・寄稿など実績を1つ・要記載〕</span>
+          <span class="chip">〔支援領域・要記載〕</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ⑥ 社会的証明（pre-launch型・捏造禁止・実在種のみ） ==========
+     ★go-live運用注記（要・人手／CRO上重要）:
+       空の権威枠を複数並べると「人気がない・準備不足」のシグナルになり、コミット率をむしろ下げる。
+       実proof（waitlist実数 or β読者の許諾済みの実声）が最低1つ揃うまでは、
+       この #proof セクションは丸ごと非表示にすること（下の hidden 用コメント参照）。
+       実数が入ったら data-counter を自動バインドし、セクションを表示する。
+-->
+<section class="section section--soft" id="proof" hidden><!-- ★フェイルセーフ: 既定で hidden。実proof（waitlist実数 or β読者の許諾済みの実声）が最低1つ揃ったら、この hidden 属性を外して公開する。誤ってプレースホルダ登録者数を公開する事故を構造的に防ぐ。 -->
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">いま集まっている関心</span>
+      <h2 class="section-title">同じ課題を持つ人が、先に手を挙げています</h2>
+    </div>
+    <div class="proof-solo">
+      <div class="proof-card counter">
+        <span class="placeholder-tag">実数バインドまでダミー枠</span>
+        <!-- 実数バインドは要・人手実装（waitlist件数をJS/サーバ側で data-counter に差し込む）。実数が入るまで公開しない -->
+        <b data-counter>〔◯◯◯〕</b>
+        <span>人が先行案内に事前登録<br><small>（waitlist実数を自動表示・要実装。実数0の間はセクションごと非表示）</small></span>
+      </div>
+      <p class="proof-honest">
+        現在は先行案内の登録受付を開始したばかりです。<strong>実在する登録者数・β読者の許諾済みの声・推薦のみ</strong>を、集まり次第このセクションに掲載します。<br>
+        捏造した体験談や、水増しした登録者数は一切掲載しません。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ⑥' 透明性＝信頼（#proof が hidden の間の"信頼の空白"を埋めるフォールバック） ==========
+     レビュー反映: 社会的証明セクション（#proof）を既定 hidden にした結果、著者プレースホルダと価格提示の間に第三者的信頼要素がゼロになり、
+     価格提示直前という最も離脱しやすい地点に空白が生まれる。捏造は不可なので、"事実として言えること＝この企画の透明性"で信頼を補う。
+     実proof（waitlist実数・β読者の許諾済みの声）が揃ったら #proof を公開し、このブロックは補助的な位置づけにする。 -->
+<section class="section section--soft" id="trust">
+  <div class="container narrow">
+    <div class="center">
+      <span class="eyebrow">私たちが約束できること</span>
+      <h2 class="section-title">まだ“声”は集めていません。<br>だから、正直に。</h2>
+    </div>
+    <ul class="trust-list">
+      <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>これは需要検証テストです。</b>だから登録は無料。関心がどれだけ集まるかを確かめ、十分な反響があれば制作に進みます。</span></li>
+      <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>登録者数や体験談は、実数・実声のみ。</b>集まるまでは表示しません。水増しした人数や捏造したレビューは一切載せません。</span></li>
+      <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>刊行の可否に関わらず、特典は必ずお届け。</b>テスト協力への謝礼として、登録者全員に「レイヤード地図PDF」をお送りします。</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== ⑦ オファー＋価格提示（主KPIの起点） ========== -->
+<section class="section" id="offer">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">先行案内 特典オファー</span>
+      <h2 class="section-title">いま登録した人だけの、先行特典</h2>
+    </div>
+    <div class="offer-card">
+      <!-- 有利性の訴求より前に近接開示（景表法・打消し表示は強調に近接） -->
+      <p class="offer-notice">※ 本企画は<strong>需要検証中</strong>です。刊行・価格・特典内容はすべて未確定（予定）で、登録時点の課金は一切ありません。</p>
+      <p style="font-weight:800;">『外資系コンサルタントのAI活用図鑑』</p>
+      <!-- 主従を明確化: 「今は無料で登録」を主・「刊行時の予定価格」を従に。視線の初速が price に行って“課金？”と身構えるのを防ぐ（2,480は将来の予定価格） -->
+      <p class="offer-free">いま登録すると、<b>「レイヤード地図PDF」を無料</b>で受け取れます</p>
+      <!--
+        価格はダミー枠。実価格に差し替え（要・人手）。
+        ★景表法の二重価格（有利誤認）回避のため、「通常価格→割引」の取り消し線アンカーは置かない。
+          発売実績のない参照価格の提示は不当な二重価格表示に当たりうる。
+          表示は「先行予約価格（予定）」の単一価格に限定する。
+      -->
+      <div class="price price--sub">
+        <span class="price-lead">刊行時の予定価格：</span><span class="yen">¥</span><b>〔2,480〕</b>
+        <span class="price-tag">先行予約価格（予定）</span>
+      </div>
+      <!-- レビュー: 「客前に出せるパッケージが¥2,480？＝薄いか誇張」の疑念を先回りで解く。付属物は"完成品でなくたたき台"という一貫した位置づけを価格文脈でも明示。 -->
+      <p style="color:var(--c-ink-soft); font-size:.9rem;">※ 予定販売価格（税込）。金額はダミー枠です。付属のテンプレ・プロンプトは<b>そのまま納品できる完成品ではなく“たたき台”</b>のため、書籍価格の範囲で提供できます。登録は無料で、この金額の課金は今は発生しません。通常価格からの割引（二重価格）表示は用いていません。</p>
+      <!-- レビュー反映: 今このLPで登録する実利は「無料PDF」。二重価格を避けた以上、割安感アンカーが無い先行予約価格は"特典"として弱い。
+           そこで全員配布の無料PDF（レイヤード地図）をオファーの主役＝先頭に据え、価格案内は従に。捏造なし・全員配布の事実のみ。 -->
+      <ul class="perks">
+        <!-- レビュー1B: 「存在しない本の1枚要約」だけでは今登録する動機が弱い。特典に"それ単体で実務に効く要素"＝現状レベル早見表を持たせ、即時価値を一段上げる（捏造でなく実利の設計）。
+             レビュー2-5: 特典正式名称を「レイヤード地図PDF」に固定（表記ゆれ解消）。 -->
+        <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>【いま届く実利】</b>テスト協力のお礼として、<b>刊行可否に関わらず登録者全員</b>に<b>「レイヤード地図PDF」</b>（1枚・フレームワークの要約＋<b>各層の“現状レベル早見表”</b>）を無料でお送りします。早見表は<b>本書を待たずに、今日の業務で「どの工程をAIに任せられるか」の当たりをつける</b>のに単体で使えます〔特典は差し替え可・出稿前に実物を用意〕</span></li>
+        <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>発売・目次確定の<b>最新情報を最優先でご案内</b></span></li>
+        <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>刊行に進んだ場合は、<b>先行予約価格（予定）</b>で購入できる案内をメールでお届け</span></li>
+        <!-- レビュー3: 偽の希少性は不可。ただし行動理由がゼロだと初速が鈍る → 事実として言える誠実な即時性（登録順の配信）を1つ添える。 -->
+        <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>目次確定・先行案内の第一報は、登録順にお届け</b>します（先着◯名などの人数枠は設けていません）</span></li>
+      </ul>
+      <!-- 価格提示直後にCTA（意欲が最高潮の地点に受け皿を置く＝価格提示後コミット率を最大化。data-cta="offer"） -->
+      <div class="offer-cta">
+        <a class="btn btn--primary btn--lg" href="#signup" data-cta="offer">この条件で先行案内を受け取る（無料）</a>
+        <span class="cta-note">メール登録のみ・約30秒。登録時の課金はありません。</span>
+      </div>
+      <!--
+        ★見せかけの希少性を撤去（重大指摘：全員配布PDFに「先着◯名」を紐づけると "全員もらえる vs 先着限定" の矛盾＝有利誤認、かつ "需要検証中なのに枠が埋まる？" の論理破綻でコミット直前の信頼を毀損）。
+        特典PDFは全員配布のため希少性の対象にならない。緊急性を出すなら、実際に有限化できる対象＝「先行予約価格（予定）での案内枠」にのみ、実枠の根拠が確定してから紐づけること（要・人手）。根拠が無い間はこの行を出さない＝現状は非表示（正）。
+      -->
+      <!-- <p class="deadline">先行予約価格（予定）でのご案内は先着〔◯〕名まで（※実際に枠を有限化できる場合のみ・実枠確定後に表示）</p> -->
+    </div>
+  </div>
+</section>
+
+<!-- ========== ⑧ 主CTA＋フォーム（コミット地点／Lead発火→thanks） ========== -->
+<section class="section signup" id="signup">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">お申し込み</span>
+      <h2 class="section-title">先行案内を受け取る（無料）</h2>
+      <p class="lead">メールアドレスの登録だけ。登録特典（レイヤード地図PDF）と先行案内をお送りします。</p>
+    </div>
+    <div class="form-card">
+      <!--
+        フォーム送信先はプレースホルダ（要・人手で差し替え）
+        ─ Formspree の場合: action="https://formspree.io/f/XXXXXXX" method="POST"
+        ─ Tally  の場合    : Tallyの埋め込みフォームURL、または <iframe> 埋め込みに置換
+        送信成功時に app.js が dataLayer に Lead を push → thanks.html へ遷移（=主KPI計測地点）
+        フォールバックとして action属性で thanks.html?ok=1 に飛ばしてもよい
+      -->
+      <!-- 価格再掲（コミット直前に必ず価格が視界に入るように＝主KPIを「価格提示後」コミット率にする）。
+           ヒーロー/ヘッダー/sticky から価格セクションを飛ばして来た人にも、送信直前で価格を示す。 -->
+      <p class="form-price-recap">先行予約価格（予定）<b>¥〔2,480〕</b>／登録は<b>無料</b>・今の課金はありません（金額はダミー枠）</p>
+      <!--
+        ★no-JSフォールバックとPII（要・人手／重要）:
+          JS有効時は app.js が preventDefault してクエリなしで thanks.html へ遷移する（PII露出なし）。
+          ただし action=thanks.html / method=GET のままだと、JS無効/失敗時に
+          thanks.html?email=... がURL・履歴・GA4 page_location・リファラに露出する（改正電通法/個情法上このましくない）。
+          → 本番接続時は必ず実送信サービス（Formspree/Tally/Netlify Forms）へ method="POST" で送ること。
+            外部側リダイレクト（_next 等）で thanks.html?ok=1 に着地させ、URLに個人情報を載せない。
+          → また JS無効経路では Lead が発火しないため、そのコミットは計測から欠落する点も理解のうえ運用する。
+        現状（サンプル・送信先未接続）は method="GET" だが、上記の理由で本番POST接続を前提とする。
+      -->
+      <form id="lead-form" action="thanks.html" method="GET" novalidate>
+        <!-- KPIは「メール登録」。必須のメールを先頭に置き摩擦を最小化 -->
+        <div class="field">
+          <label for="email">メールアドレス <span aria-hidden="true">＊</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="name">お名前（任意）</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="例）田中 太郎">
+        </div>
+        <!-- ハニーポット（bot対策）: 人間には非表示。値が入っていたら app.js が送信を破棄 -->
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="company">会社名（入力しないでください）</label>
+          <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+        </div>
+        <!-- レビュー3（重大C）: コミット地点の任意項目は主KPI完了率を削る。属性設問「立場（role）」は登録後（thanks.html）のアンケートへ移設し、
+             フォームは email（必須）→ name（任意）→ reserve（価格文脈が肝なので事前維持）→ consent（必須）に絞る。role属性は事後でも取れる。 -->
+        <!--
+          ★副KPI＝実質の主役（重大指摘への対応）:
+            主KPI「メール登録」は "刊行可否に関わらず全員に無料PDF" のため購入意向の薄い登録を大量に拾い、
+            「この本が（価格を提示して）売れるか」の判定を上振れさせる（＝主KPI希釈）。
+            そこで、小さな任意チェックではなく "明示的な2択質問"（ラジオ・既定は未選択）に格上げし、
+            価格文脈での購入意向のサンプルサイズと解像度を上げる。
+            ※ 既定ONは優良誤認/ダークパターンのため不可。既定は未選択（どちらも選ばず送信も可）。
+            「予約したい」を選んだ時のみ app.js が reserve_intent を dataLayer に push。
+            ★申し送り（アナリティクス/PO）: 売れるか判定は "メール登録数" ではなく
+              この reserve_intent（価格提示後の予約意向）を主軸に読むこと。サンプルサイズもそれ前提で設計する。
+        -->
+        <!-- レビュー反映: 購入の"踏み絵"に見せず「軽い意思表示」に。任意バッジを視覚強調し、未選択でも送信可を明示（回答率と主KPI完了率の両立）。 -->
+        <fieldset class="reserve-intent">
+          <legend><span class="opt-badge">任意</span>もし刊行して先行予約価格（予定・¥〔2,480〕）になったら、どちらが近いですか？<small>検証用の任意アンケートです。選ばずに送信できます。どちらを選んでも登録・特典PDFの受け取りに影響せず、今の課金もありません。</small></legend>
+          <label class="reserve-opt"><input type="radio" name="reserve" value="1"><span><b>予約したい</b>（価格を見たうえで購入する意向あり）</span></label>
+          <label class="reserve-opt"><input type="radio" name="reserve" value="0"><span>まずは情報だけ欲しい（今は購入意向まではない）</span></label>
+        </fieldset>
+        <!--
+          ★go-live前必須: プライバシーポリシー／特商法表記／運営者情報の実URLを整備し、
+            下の「プライバシーポリシー」リンクを実URLに差し替えること。
+            存在しないポリシーへの同意取得は個人情報保護法・改正電気通信事業法（外部送信）上のブロッカー。
+        -->
+        <div class="field consent">
+          <input type="checkbox" id="consent" name="consent" required>
+          <!-- レビュー反映: href="#" はクリックでページ最上部へ飛びフォーム位置を失う離脱要因。整備中プレースホルダ privacy.html を別タブで開く（"存在しないポリシーへの同意"も回避）。出稿前に実URLへ差し替え。 -->
+          <label for="consent" style="font-weight:400;"><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー〔整備中〕</a>に同意し、先行案内メールの受け取りに同意します。</label>
+        </div>
+        <p class="form-reassure">メール1つ・約30秒／登録時の課金なし・いつでも配信解除OK</p>
+        <button type="submit" class="btn btn--primary btn--block btn--lg" data-cta="form-submit">
+          先行案内を受け取る（無料）
+        </button>
+        <p class="form-foot">登録は無料です。配信はいつでも解除できます。</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ⑨ FAQ＋テスト明示＋謝礼（景表法/ステマ回避の倫理ガード） ========== -->
+<section class="section section--soft" id="faq">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">よくあるご質問</span>
+      <h2 class="section-title">登録の前に知っておきたいこと</h2>
+    </div>
+
+    <!-- 需要検証テストである旨の明示（必須・削除しない） -->
+    <div class="test-notice">
+      <strong>【重要・このページについて】</strong> 本ページは、この企画への関心度を測る<strong>需要検証（テスト）</strong>です。現時点で書籍の刊行は確定していません。一定の反響が得られた場合に制作を進めます。ご登録いただいた方には、<strong>テスト協力のお礼として、刊行の可否に関わらず登録特典（レイヤード地図PDF）を必ずお送りします</strong>。企画が進んだ際は、先行案内も最優先でお届けします。
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>登録すると、必ず本は発売されますか？</summary>
+        <p>いいえ。本ページは需要を確かめるテストで、刊行は未確定です。十分な関心が集まった場合に制作へ進み、その際に登録者へ最優先でご案内します。</p>
+      </details>
+      <details>
+        <summary>登録には費用がかかりますか？</summary>
+        <p>いいえ、登録は無料です。価格として表示している金額は、刊行時の先行予約価格の予定（ダミー枠）で、登録時点で課金は一切ありません。</p>
+      </details>
+      <details>
+        <summary>登録すると何が届きますか？</summary>
+        <p>テスト協力のお礼として、<strong>刊行の可否に関わらず</strong>登録特典<strong>「レイヤード地図PDF」</strong>（1枚・フレームワークの要約＋各層の“現状レベル早見表”）をお送りします。早見表は本書を待たずに単体で実務に使えます。あわせて、企画の進捗・先行案内メールをお届けします。〔特典の詳細は確定後に差し替え。特典は出稿前に実物を用意します〕</p>
+      </details>
+      <details>
+        <summary>無料のChatGPT等に聞くのと何が違いますか？</summary>
+        <!-- レビュー1/2: 「検証済み」は"誰が・どう検証したか"を喚起し軽い優良誤認リスク → 著者の作業実態に寄せた主観表現「実際に試して見極めた」に。
+             レビュー2-3: 回答が提案職に寄りすぎ → 非提案職にも通じる便益を1文追加。 -->
+        <p>断片的な回答なら、AIも出せます。ただし本書の価値は<strong>編集</strong>にあります。すなわち、AIで“何がどこまでできるか”の全体像（レイヤード地図）に、<strong>著者が実際に試して現状の到達レベルを見極めた事例（約30件を予定）</strong>を紐づけて一冊にまとめてある点。「体系を自分で設計し、事例を数十件集め、どこまで実務で使えるかを一つずつ試す」——ここに費やす数十時間ぶんの作業を、丸ごと肩代わりします。提案業でなくても、<strong>“自分の仕事のどこに・どこまでAIを当てはめるか”の判断軸が手元に残る</strong>のが、単発の回答との違いです。提案・合意形成が必要な人は、そのままたたき台に持ち込めます。</p>
+      </details>
+      <details>
+        <summary>AIは進化が速いですが、刊行後に内容は古くなりませんか？</summary>
+        <p>本書は<strong>二層構造</strong>で設計します。土台の「レイヤード・フレームワーク（AIを層で捉える見方）」は技術が進んでも<strong>変わりにくい土台</strong>。一方、各層の「現状レベル」や事例は<strong>可変</strong>なので、「◯年◯月時点」と明記します。刊行後の情報アップデート（正誤の反映や現状レベルの更新をどう提供するか）は企画確定時に方針を定め、登録者へご案内します。〔更新方針はダミー枠・確定後に明記〕</p>
+      </details>
+      <details>
+        <summary>「提案パッケージ」はどんな形式で、自社提案に使ってよいですか？</summary>
+        <p>中心は「<strong>提案スライドのひな型1式</strong>」と「<strong>業務別プロンプト集</strong>」で、実装例（プロンプト＋設定手順）・デモとあわせて収録予定です。ご購入者が<strong>自社の社内展開・外部提案でチューニングして使える</strong>ことを目指します。二次配布や再販の可否など利用範囲は、刊行時のライセンス条件で明確に示します。〔提供形式（PowerPoint/Google スライド等）・商用/再配布の可否はダミー枠・確定後に明記〕</p>
+      </details>
+      <details>
+        <summary>デモはどう提供されますか？（社内ネットワークでも見られますか）</summary>
+        <p>閲覧用リンクに加え、リンク切れや社内ネットワーク制約に備えて<strong>動画キャプチャ等の同梱</strong>も想定しています。URLの維持期間を含む提供形態は刊行時に明示します。〔提供形態・維持期間はダミー枠・確定後に明記〕</p>
+      </details>
+      <details>
+        <summary>AI初心者でも読めますか？ 誰向けですか？</summary>
+        <p>専門用語（レイヤード、ケイパビリティ、PoC 等）は<strong>初出でかみ砕いて説明する</strong>構成を予定しており、前提知識がなくても読み進められることを目指します。とはいえ内容の中心は「仕事でどう使うか」で、最も役立つのは、AI活用を任された実務者・管理職や、コンサル・DX推進・経営企画・情報システムの担当者です。まったくの入門解説書ではなく、<strong>“仕事で使いこなす”ための実務書</strong>とお考えください。</p>
+      </details>
+      <details>
+        <summary>発売時期や、紙／電子の別は決まっていますか？</summary>
+        <p>いずれも未確定です（本ページは需要検証テストのため）。時期・形態が決まり次第、登録者へ最優先でご案内します。</p>
+      </details>
+      <details>
+        <summary>メール配信はやめられますか？</summary>
+        <p>はい。配信メール内のリンクからいつでも解除できます。ご登録情報は本企画のご案内以外には利用しません（詳細はプライバシーポリシー）。</p>
+      </details>
+      <details>
+        <summary>掲載されている登録者数や体験談は本物ですか？</summary>
+        <p>数値は現在<strong>ダミー枠</strong>で、実データ収集後に実数のみを表示します。体験談は、実在するβ読者・推薦者の許諾済みの声のみを掲載し、捏造は一切行いません。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== ⑩ フッター（計測ポリシー・運営者・法務リンク枠） ========== -->
+<footer class="site-footer">
+  <div class="container">
+    <a class="brand-mark" href="#top" style="color:#eaf1fb;">
+      <svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="6" fill="#1a4680"/>
+        <rect x="7" y="20" width="18" height="4" rx="2" fill="#4b8bd8"/>
+        <rect x="7" y="14" width="14" height="4" rx="2" fill="#2f6dc4"/>
+        <rect x="7" y="8" width="10" height="4" rx="2" fill="#f0752e"/>
+      </svg>
+      <span>外資系コンサルタントのAI活用図鑑</span>
+    </a>
+    <div class="footer-links">
+      <a href="privacy.html">プライバシーポリシー〔整備中〕</a>
+      <a href="privacy.html">特定商取引法に基づく表記〔整備中〕</a>
+      <a href="privacy.html">運営者情報〔整備中〕</a>
+      <a href="#signup">先行案内に登録</a>
+    </div>
+    <p class="footer-note">
+      本ページは書籍企画の需要検証を目的としたテストページです。掲載内容（書名・価格・特典・数値・略歴等）は仮のものを含みます。<br>
+      当サイトはアクセス解析（Google Analytics 等）および広告効果測定のため、Cookie・類似技術で情報を取得し、外部事業者へ送信する場合があります（改正電気通信事業法に基づく外部送信の明示）。詳細はプライバシーポリシーをご確認ください。<br>
+      &copy; 〔運営者名〕. サンプル（フェイクドア検証用）。
+    </p>
+  </div>
+</footer>
+
+<!-- ========== sticky-bottom CTA（+11%・単独最強／必須実装） ========== -->
+<div class="sticky-cta" id="sticky-cta" aria-hidden="true" inert>
+  <div class="sticky-cta__inner">
+    <div class="sticky-cta__txt">先行案内を無料で受け取る<small>特典PDF＋先行予約価格のご案内</small></div>
+    <a class="btn btn--primary" href="#signup" data-cta="sticky">登録する</a>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
